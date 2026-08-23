@@ -12,5 +12,10 @@ numpy
 joblib
 sentence-transformers
 pypdf
+requests
+httpx
+pillow
+pytesseract
+pymupdf
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
