@@ -6,12 +6,10 @@ python-multipart
 python-dotenv
 SQLAlchemy
 scikit-learn
+xgboost
 pandas
 numpy
 joblib
-pillow
-pytesseract
-pymupdf
-requests
-httpx
-xgboost
+sentence-transformers
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
