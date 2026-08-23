@@ -14,3 +14,4 @@ pytesseract
 pymupdf
 requests
 httpx
+xgboost
