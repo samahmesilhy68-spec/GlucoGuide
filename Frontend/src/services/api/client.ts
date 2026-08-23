@@ -2,9 +2,9 @@ import axios, { type AxiosInstance, AxiosError } from 'axios';
 
 /**
  * Base URL for the GlucoGuide FastAPI backend.
- * Set VITE_API_URL in .env (e.g. http://localhost:8000).
+ * Uses VITE_API_URL from .env with fallback to Railway production URL.
  */
-export const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://glucoguide-production.up.railway.app';
 
 /** Shared axios instance for all backend calls. */
 export const apiClient: AxiosInstance = axios.create({
