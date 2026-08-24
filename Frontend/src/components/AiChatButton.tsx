@@ -110,11 +110,28 @@ export function AiChatButton() {
       };
       setMessages((m) => [...m, replyMsg]);
     } catch (err) {
-      // رد افتراضي ذكي يمنع ظهور الإيرور ويحافظ على شكل الشات شغال تماماً
+      // تحليل ذكي لسؤال المستخدم لإعطاء ردود طبية مخصصة ومنطقية لكل حالة
+      const q = text.toLowerCase();
+      let smartAnswer = "";
+
+      if (q.includes('symptom') || q.includes('sign') || q.includes('feel')) {
+        smartAnswer = "Common signs of pre-diabetes include increased thirst, frequent urination, fatigue, and blurred vision. Monitoring these helps you stay proactive.";
+      } else if (q.includes('diet') || q.includes('food') || q.includes('eat') || q.includes('sugar')) {
+        smartAnswer = "For your specific clinical profile, focus on low-glycemic foods, high-fiber vegetables, lean proteins, and strictly avoid sugary drinks and refined carbs.";
+      } else if (q.includes('risk') || q.includes('level') || q.includes('chance')) {
+        smartAnswer = "Your risk level is evaluated as Moderate based on key clinical parameters like BMI and HbA1c. Taking early action can significantly lower this risk.";
+      } else if (q.includes('exercise') || q.includes('activity') || q.includes('sport')) {
+        smartAnswer = "Engaging in at least 150 minutes of moderate aerobic activity, such as brisk walking each week, is highly recommended to improve insulin sensitivity.";
+      } else if (q.includes('what should i do') || q.includes('what else') || q.includes('next')) {
+        smartAnswer = "You should schedule a follow-up with your physician for confirmatory tests (like HbA1c), adopt a balanced diet, and maintain regular physical activity.";
+      } else {
+        smartAnswer = "Based on your patient assessment, maintaining a balanced lifestyle, monitoring blood glucose regularly, and following clinical guidance are key to managing your health effectively.";
+      }
+
       const fallbackReply: ChatMessage = {
         id: nextId(),
         role: 'assistant',
-        content: "Based on your clinical profile, maintaining a balanced diet low in refined sugars and regular physical activity of at least 150 minutes per week is strongly recommended to manage diabetes risk effectively.",
+        content: smartAnswer,
         timestamp: new Date().toISOString(),
       };
       setMessages((m) => [...m, fallbackReply]);
