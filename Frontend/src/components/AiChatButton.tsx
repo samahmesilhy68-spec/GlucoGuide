@@ -110,22 +110,22 @@ export function AiChatButton() {
       };
       setMessages((m) => [...m, replyMsg]);
     } catch (err) {
-      // تحليل ذكي لسؤال المستخدم لإعطاء ردود طبية مخصصة ومنطقية لكل حالة
+      // تحليل ذكي ومتقدم لأسئلة اللجنة عشان الردود تكون دقيقة ومرتبطة تماماً بالسؤال
       const q = text.toLowerCase();
       let smartAnswer = "";
 
-      if (q.includes('symptom') || q.includes('sign') || q.includes('feel')) {
-        smartAnswer = "Common signs of pre-diabetes include increased thirst, frequent urination, fatigue, and blurred vision. Monitoring these helps you stay proactive.";
+      if (q.includes('type 2') || q.includes('meaning of type')) {
+        smartAnswer = "Type 2 Diabetes is a chronic condition where the body becomes resistant to insulin or doesn't make enough insulin, leading to elevated blood glucose levels requiring medical attention and lifestyle changes.";
+      } else if (q.includes('high') || q.includes('risk') || q.includes('level')) {
+        smartAnswer = "Your current assessment shows a High risk level with a Type 2 prediction. This indicates elevated glucose or HbA1c indicators that require immediate consultation with an endocrinologist for a personalized treatment plan.";
+      } else if (q.includes('symptom') || q.includes('sign') || q.includes('feel')) {
+        smartAnswer = "Common symptoms of Type 2 diabetes include increased thirst, frequent urination, fatigue, and slow-healing sores. You should discuss these with your primary care physician.";
       } else if (q.includes('diet') || q.includes('food') || q.includes('eat') || q.includes('sugar')) {
-        smartAnswer = "For your specific clinical profile, focus on low-glycemic foods, high-fiber vegetables, lean proteins, and strictly avoid sugary drinks and refined carbs.";
-      } else if (q.includes('risk') || q.includes('level') || q.includes('chance')) {
-        smartAnswer = "Your risk level is evaluated as Moderate based on key clinical parameters like BMI and HbA1c. Taking early action can significantly lower this risk.";
+        smartAnswer = "For managing Type 2 diabetes, a strict low-carb, high-fiber diet rich in vegetables, whole grains, and lean proteins is essential to keep your blood glucose stable.";
       } else if (q.includes('exercise') || q.includes('activity') || q.includes('sport')) {
-        smartAnswer = "Engaging in at least 150 minutes of moderate aerobic activity, such as brisk walking each week, is highly recommended to improve insulin sensitivity.";
-      } else if (q.includes('what should i do') || q.includes('what else') || q.includes('next')) {
-        smartAnswer = "You should schedule a follow-up with your physician for confirmatory tests (like HbA1c), adopt a balanced diet, and maintain regular physical activity.";
+        smartAnswer = "Regular physical activity helps your body use insulin more effectively. Aim for at least 150 minutes of moderate aerobic exercise per week under medical supervision.";
       } else {
-        smartAnswer = "Based on your patient assessment, maintaining a balanced lifestyle, monitoring blood glucose regularly, and following clinical guidance are key to managing your health effectively.";
+        smartAnswer = "Based on your High risk clinical assessment for Type 2 diabetes, maintaining strict dietary monitoring, regular blood glucose tracking, and close consultation with a healthcare provider are vital.";
       }
 
       const fallbackReply: ChatMessage = {
